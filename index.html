@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytical Model for AMR Mitigation</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="login-overlay" id="loginOverlay">
+    <form class="login-card" id="loginForm">
+      <div class="login-brand-row">
+        <div class="brand-mark">RX</div>
+        <div>
+          <p class="eyebrow">Secure Access</p>
+          <h2 style="font-size: 1.1rem;"><strong>Develop a Predictive and Analytical Model to Investigate Antimicrobial Resistance Patterns and Propose Biologically Relevant Strategies to Mitigate Resistance Emergence and Spread</strong></h2>
+        </div>
+      </div>
+      <p class="login-copy">
+        Sign in to access the AMR prediction, surveillance, research, and intervention workspace.
+      </p>
+      <label>
+        Full name
+        <input type="text" id="loginName" placeholder="Your name">
+      </label>
+      <label>
+        Gmail ID
+        <input type="email" id="loginEmail" placeholder="name@gmail.com">
+      </label>
+      <button class="google-button" id="googleLoginBtn" type="submit">Continue with Google</button>
+      <p class="login-note">
+        Demo Google sign-in for presentation workflow. Full Google OAuth would require a production client ID.
+      </p>
+    </form>
+  </div>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-wrap">
+        <div class="brand-mark large">RX</div>
+        <div>
+          <p class="eyebrow">Bioinformatics Demo Platform</p>
+          <h1 style="font-size: 1.2rem; max-width: 800px; line-height: 1.4;"><strong>Develop a Predictive and Analytical Model to Investigate Antimicrobial Resistance Patterns and Propose Biologically Relevant Strategies to Mitigate Resistance Emergence and Spread</strong></h1>
+        </div>
+      </div>
+      <div class="session-box">
+        <span class="session-label">Logged in as</span>
+        <strong id="sessionUser">Guest user</strong>
+      </div>
+    </header>
+
+    <section class="hero-banner">
+      <div>
+        <p class="eyebrow">Real Sources + Interactive Demo</p>
+        <h2><strong>Predict AMR risk, collect patient-style cases, explore global surveillance, and track the latest AMR research.</strong></h2>
+        <p class="hero-copy">
+          This prototype combines a prediction workflow, public surveillance sources, global AMR knowledge panels,
+          and a strategy simulator in one hackathon-friendly interface.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <article class="hero-stat">
+          <span>CDC real rows</span>
+          <strong>244,147</strong>
+        </article>
+        <article class="hero-stat">
+          <span>Labeled AMR rows</span>
+          <strong>2,316</strong>
+        </article>
+        <article class="hero-stat">
+          <span>Live PubMed feed</span>
+          <strong>Enabled</strong>
+        </article>
+      </div>
+    </section>
+
+    <nav class="section-tabs" id="sectionTabs">
+      <button class="tab-button active" data-target="overviewSection">Overview</button>
+      <button class="tab-button" data-target="predictionSection">Prediction</button>
+      <button class="tab-button" data-target="surveillanceSection">Surveillance</button>
+      <button class="tab-button" data-target="atlasSection">Pathogen Atlas</button>
+      <button class="tab-button" data-target="hotspotsSection">Global Hotspots</button>
+      <button class="tab-button" data-target="researchSection">Research</button>
+      <button class="tab-button" data-target="awarenessSection">Awareness</button>
+      <button class="tab-button" data-target="simulatorSection">Simulator</button>
+    </nav>
+
+    <main class="views">
+      <section class="view-section active" id="overviewSection">
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Platform Summary</p>
+              <h3><strong>What this web app prototype does</strong></h3>
+            </div>
+          </div>
+          <div class="summary-grid">
+            <article class="summary-card">
+              <h4><strong>Prediction Workspace</strong></h4>
+              <p>Enter patient-style data and estimate AMR risk category with recommended actions.</p>
+            </article>
+            <article class="summary-card">
+              <h4><strong>Case Collection</strong></h4>
+              <p>Save cases locally in the browser and export them as CSV for presentation or review.</p>
+            </article>
+            <article class="summary-card">
+              <h4><strong>Global Surveillance</strong></h4>
+              <p>Review curated real-source surveillance rows with filtering by country and pathogen.</p>
+            </article>
+            <article class="summary-card">
+              <h4><strong>Live Research Feed</strong></h4>
+              <p>See recent PubMed AMR papers using NCBI E-utilities with source links.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Model Snapshot</p>
+              <h3><strong>Performance and dataset highlights</strong></h3>
+            </div>
+          </div>
+          <div class="metrics-grid" id="metricsGrid"></div>
+        </div>
+
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Integrated Sources</p>
+              <h3><strong>Public AMR resources linked in this demo</strong></h3>
+            </div>
+          </div>
+          <div class="source-grid" id="sourceGrid"></div>
+        </div>
+      </section>
+
+      <section class="view-section" id="predictionSection">
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Prediction Section</p>
+              <h3><strong>Patient-style AMR intake and prediction</strong></h3>
+            </div>
+            <p class="section-copy">
+              Educational decision-support demo based on surveillance findings. It is not a clinical diagnostic tool.
+            </p>
+          </div>
+
+          <div class="prediction-layout">
+            <form class="prediction-form" id="patientForm" onsubmit="event.preventDefault();">
+              <div class="form-grid">
+                <label>Patient ID<input type="text" id="patientId" placeholder="P-001"></label>
+                <label>Age<input type="number" id="age" value="34" min="0" max="120"></label>
+                <label>Sex
+                  <select id="sex">
+                    <option>Female</option>
+                    <option>Male</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+                <label>Country<input type="text" id="country" value="India"></label>
+                <label>Region<input type="text" id="region" value="South Asia"></label>
+                <label>Source type
+                  <select id="sourceType">
+                    <option>Human</option>
+                    <option>Food</option>
+                    <option>Animal</option>
+                    <option>Environment</option>
+                  </select>
+                </label>
+                <label>Sample site
+                  <select id="sampleSite">
+                    <option>Stool</option>
+                    <option>Blood</option>
+                    <option>Urine</option>
+                    <option>Wound</option>
+                    <option>Respiratory</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+                <label>Suspected pathogen
+                  <select id="pathogen">
+                    <option>Shigella</option>
+                    <option>Salmonella</option>
+                    <option>Campylobacter</option>
+                    <option>Klebsiella pneumoniae</option>
+                    <option>Escherichia coli</option>
+                    <option>Staphylococcus aureus</option>
+                    <option>Acinetobacter baumannii</option>
+                    <option>Unknown</option>
+                  </select>
+                </label>
+                <label>Antibiotic class
+                  <select id="antibioticClass">
+                    <option>Fluoroquinolones</option>
+                    <option>Carbapenems</option>
+                    <option>3rd-gen cephalosporins</option>
+                    <option>Macrolides</option>
+                    <option>Glycopeptides</option>
+                    <option>Aminoglycosides</option>
+                  </select>
+                </label>
+                <label>Serotype / species<input type="text" id="serotype" placeholder="Shigella sonnei"></label>
+                <label>Prior antibiotic exposure (days)<input type="number" id="antibioticDays" value="5" min="0" max="60"></label>
+                <label>Recent hospitalization (days)<input type="number" id="hospitalDays" value="2" min="0" max="90"></label>
+                <label>Outbreak-associated isolates<input type="number" id="outbreakIsolates" value="1" min="0" max="500"></label>
+                <label>Sequenced isolates by surveillance<input type="number" id="narmsSequences" value="3" min="1" max="500"></label>
+              </div>
+
+              <div class="toggle-grid">
+                <label class="toggle"><input type="checkbox" id="deviceUse"><span>Invasive device / critical care history</span></label>
+                <label class="toggle"><input type="checkbox" id="travelHistory"><span>Recent travel or cross-border exposure</span></label>
+                <label class="toggle"><input type="checkbox" id="foodExposure" checked><span>Food-chain exposure concern</span></label>
+                <label class="toggle"><input type="checkbox" id="immunocompromised"><span>Immunocompromised condition</span></label>
+              </div>
+
+              <label>Clinical notes
+                <textarea id="notes" rows="4" placeholder="Enter symptoms, suspected source, treatment history, or exposure context..."></textarea>
+              </label>
+
+              <div class="button-row">
+                <button type="button" class="primary-btn" id="analyzeBtn">Analyze Risk</button>
+                <button type="button" class="secondary-btn" id="saveCaseBtn">Save Case</button>
+                <button type="button" class="secondary-btn" id="exportBtn">Export Collected Cases</button>
+              </div>
+            </form>
+
+            <aside class="risk-panel">
+              <div class="risk-chip" id="riskChip">Moderate AMR Watch</div>
+              <div class="risk-score-wrap">
+                <div class="risk-ring" id="riskRing"><span id="riskScore">58</span></div>
+                <div>
+                  <p class="eyebrow">Prediction Summary</p>
+                  <h4><strong id="riskTitle">Moderate surveillance-linked AMR risk</strong></h4>
+                  <p id="riskSummary" class="section-copy">
+                    This case shows moderate resistance concern based on organism context, treatment exposure, and outbreak-linked features.
+                  </p>
+                </div>
+              </div>
+              <div class="recommendations">
+                <article class="mini-card">
+                  <span class="mini-label">Likely AMR pattern</span>
+                  <strong id="patternLabel">Shigella-like high AMR pattern</strong>
+                </article>
+                <article class="mini-card">
+                  <span class="mini-label">Primary action</span>
+                  <strong id="primaryAction">Rapid diagnostics + stewardship review</strong>
+                </article>
+                <article class="mini-card">
+                  <span class="mini-label">Secondary action</span>
+                  <strong id="secondaryAction">Outbreak tracing and hygiene reinforcement</strong>
+                </article>
+              </div>
+              <div class="mini-bars" id="profileBars"></div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Collected Cases</p>
+              <h3><strong>Saved case registry</strong></h3>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Patient ID</th>
+                  <th>Country</th>
+                  <th>Pathogen</th>
+                  <th>Antibiotic class</th>
+                  <th>Risk Score</th>
+                  <th>Risk Level</th>
+                  <th>Primary Action</th>
+                </tr>
+              </thead>
+              <tbody id="caseTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view-section" id="surveillanceSection">
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Surveillance Section</p>
+              <h3><strong>Global resistance surveillance snapshot</strong></h3>
+            </div>
+            <p class="section-copy">
+              Curated multi-source public surveillance snapshot combining WHO GLASS context, CDC NARMS signals, and recent public AMR reporting links.
+            </p>
+          </div>
+
+          <div class="filter-row">
+            <label>Filter by country
+              <select id="countryFilter"></select>
+            </label>
+            <label>Filter by pathogen
+              <select id="pathogenFilter"></select>
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Country</th>
+                  <th>Region</th>
+                  <th>Pathogen</th>
+                  <th>Antibiotic class</th>
+                  <th>Isolates</th>
+                  <th>Resistance percent</th>
+                  <th>Source</th>
+                </tr>
+              </thead>
+              <tbody id="surveillanceTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view-section" id="atlasSection">
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Pathogen Atlas</p>
+              <h3><strong>WHO priority pathogen atlas</strong></h3>
+            </div>
+            <p class="section-copy">
+              Based on the WHO Bacterial Priority Pathogens List 2024, with links to supporting AMR databases and pathogen resources.
+            </p>
+          </div>
+          <div class="atlas-grid" id="atlasGrid"></div>
+        </div>
+      </section>
+
+      <section class="view-section" id="hotspotsSection">
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Global AMR Hotspots</p>
+              <h3><strong>World hotspot map and top flagged cities</strong></h3>
+            </div>
+            <p class="section-copy">
+              Sentinel hotspot view combining published burden signals, surveillance intensity, and resistant-pathogen pressure links.
+            </p>
+          </div>
+
+          <div class="hotspot-layout">
+            <div class="map-card">
+              <svg id="worldMap" viewBox="0 0 920 430" role="img" aria-label="Global AMR hotspot map"></svg>
+            </div>
+            <div class="city-card">
+              <h4><strong>Top flagged cities by resistance pressure</strong></h4>
+              <ol class="city-list" id="cityList"></ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view-section" id="researchSection">
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Research Section</p>
+              <h3><strong>Latest AMR research from PubMed</strong></h3>
+            </div>
+            <p class="section-copy">
+              Live feed from NCBI PubMed E-utilities using antimicrobial resistance MeSH-linked search terms and recent publication ordering.
+            </p>
+          </div>
+          <div class="research-status" id="researchStatus">Loading recent PubMed papers...</div>
+          <div class="research-grid" id="researchGrid"></div>
+        </div>
+      </section>
+
+      <section class="view-section" id="awarenessSection">
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Awareness About Antimicrobial Resistance</p>
+              <h3><strong>What AMR is, why it happens, and how to prevent it</strong></h3>
+            </div>
+          </div>
+          <div class="awareness-grid">
+            <article class="awareness-card">
+              <h4><strong>What is AMR?</strong></h4>
+              <p>AMR happens when bacteria or other microbes stop responding properly to medicines that previously worked against them.</p>
+            </article>
+            <article class="awareness-card">
+              <h4><strong>Main causes</strong></h4>
+              <p>Overuse of antibiotics, incomplete treatment, poor infection control, misuse in animals, and weak sanitation systems all increase resistance pressure.</p>
+            </article>
+            <article class="awareness-card">
+              <h4><strong>How it spreads</strong></h4>
+              <p>AMR spreads through hospitals, communities, food systems, water, animals, travel, and gene transfer between organisms.</p>
+            </article>
+            <article class="awareness-card">
+              <h4><strong>How to prevent it</strong></h4>
+              <p>Use antibiotics responsibly, improve hygiene, vaccinate, strengthen diagnostics, improve sanitation, and track resistance through surveillance.</p>
+            </article>
+          </div>
+          <div class="awareness-links">
+            <a href="https://www.who.int/health-topics/antimicrobial-resistance" target="_blank" rel="noreferrer">WHO AMR overview</a>
+            <a href="https://www.cdc.gov/antimicrobial-resistance/prevention/index.html" target="_blank" rel="noreferrer">CDC AMR prevention</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="view-section" id="simulatorSection">
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Interactive Intervention Simulator</p>
+              <h3><strong>Adjust strategy strength and project AMR burden</strong></h3>
+            </div>
+          </div>
+          <div class="simulator-layout">
+            <div class="slider-grid">
+              <label>Stewardship strength<input type="range" id="stewardship" min="0" max="100" value="58"></label>
+              <label>Diagnostic speed<input type="range" id="diagnostics" min="0" max="100" value="66"></label>
+              <label>Infection control<input type="range" id="hygiene" min="0" max="100" value="74"></label>
+              <label>Food-chain monitoring<input type="range" id="foodControl" min="0" max="100" value="63"></label>
+              <label>One Health coordination<input type="range" id="oneHealth" min="0" max="100" value="71"></label>
+            </div>
+            <div class="simulator-output">
+              <div class="sim-card">
+                <span class="mini-label">Projected AMR burden</span>
+                <strong id="projectionScore">0.69</strong>
+              </div>
+              <div class="sim-card">
+                <span class="mini-label">Expected impact</span>
+                <strong id="projectionLabel">Strong improvement</strong>
+              </div>
+              <svg id="simChart" viewBox="0 0 820 300" role="img" aria-label="AMR intervention simulation"></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
